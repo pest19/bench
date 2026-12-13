@@ -1,0 +1,24 @@
+# Redis and runtime files
+/config/pids/
+/logs/
+
+# Local site configuration
+/sites/common_site_config.json
+/sites/*/site_config.json
+
+# Generated files and attachments
+/sites/*/private/
+/sites/*/public/files/
+/sites/*/logs/
+/sites/*/locks/
+/sites/*/indexes/
+/sites/*/touched_tables.json
+
+# Generated assets
+/sites/assets/
+
+# Chromium
+/chromium/
+
+# Archived repositories
+/archived/

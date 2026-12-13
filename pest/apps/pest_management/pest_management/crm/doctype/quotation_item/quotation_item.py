@@ -20,7 +20,8 @@ class QuotationItem(Document):
 		parentfield: DF.Data
 		parenttype: DF.Data
 		quantity: DF.Float
-		service: DF.Data
+		rate: DF.Currency
+		service: DF.Literal["SELECT PROBLEM CATEGORY", "GENERAL INSECT PROBLEM", "RODENT PROBLEM", "WHITE ANT / TERMITE PROBLEM", "MOSQUITO PROBLEM", "FLIES PROBLEM", "FOGGING REQUIREMENT", "SEWAGE / WASTE WATER PROBLEM"]
 	# end: auto-generated types
 
 	_DOCTYPE_NAME = "Quotation Item"

@@ -15,17 +15,19 @@ class Lead(Document):
 		from frappe.types import DF
 
 		attachments: DF.Attach | None
-		company: DF.Data | None
-		customer_name: DF.Link
-		email: DF.Data | None
-		interested_services: DF.Data | None
+		company_name: DF.Data | None
+		contact_person: DF.Data | None
+		converted_customer: DF.Link | None
+		interested_services: DF.Literal["SELECT SERVICE", "GENERAL INSECT PEST CONTROL", "RODENT CONTROL", "WHITE ANT CONTROL SPOT", "PRE CONSTRUCTION ANTI TERMITE TREATMENT", "POST CONSTRUCTION ANTI TERMITE TREATMENT", "MOSQUITO CONTROL", "FLIES CONTROL", "FOGGING", "SEWAGE WATER TREATMENT"]
+		lead_contact_number: DF.Phone | None
+		lead_email: DF.Data | None
+		lead_name: DF.Data
 		lead_source: DF.Literal["Website", "Phone", "Email", "Referral", "Social", "Media", "Advertisement", "Walk-in", "Other"]
-		lead_status: DF.Literal["Open", "Contacted", "Survey Scheduled", "Qualified", "Quotation Sent", "Won", "Lost"]
 		notes: DF.Text | None
-		phone: DF.Phone | None
 		property: DF.Data
-		sales_executive: DF.Link | None
+		service_personnel: DF.Link | None
 		timeline: DF.SmallText | None
+		workflow_state: DF.Literal["Open", "Won", "Lost"]
 	# end: auto-generated types
 
 	_DOCTYPE_NAME = "Lead"

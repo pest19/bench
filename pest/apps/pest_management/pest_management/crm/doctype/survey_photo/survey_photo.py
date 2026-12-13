@@ -17,7 +17,7 @@ class SurveyPhoto(Document):
 		parent: DF.Data
 		parentfield: DF.Data
 		parenttype: DF.Data
-		property_photo: DF.AttachImage
+		property_photo: DF.AttachImage | None
 		remarks: DF.Data | None
 	# end: auto-generated types
 

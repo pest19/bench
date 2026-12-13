@@ -1,18 +1,21 @@
 {
  "actions": [],
  "allow_bulk_edit": 1,
- "autoname": "QUOT-{customer}-.#####",
- "creation": "2026-09-04 20:10:19.785020",
+ "autoname": "QUOT-{lead_name}-.#### ",
+ "creation": "2026-09-19 20:58:45.274200",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
   "section_break_ytmv",
   "quotation_date",
-  "customer",
+  "lead",
   "survey_reference",
+  "lead_name",
+  "lead_contact_number",
+  "lead_email",
   "service_package",
-  "validity",
   "payment_terms",
+  "validity",
   "line_items_section",
   "line_items",
   "cost_breakdown_section",
@@ -29,7 +32,10 @@
   "approved_by",
   "approval_date",
   "approval_remarks",
-  "amended_from"
+  "amended_from",
+  "payment_qr",
+  "customer_message",
+  "workflow_state"
  ],
  "fields": [
   {
@@ -41,14 +47,7 @@
    "fieldname": "quotation_date",
    "fieldtype": "Date",
    "in_list_view": 1,
-   "label": "Quotation Date",
-   "reqd": 1
-  },
-  {
-   "fetch_from": "survey_reference.customer_name",
-   "fieldname": "customer",
-   "fieldtype": "Data",
-   "label": "Customer"
+   "label": "Quotation Date"
   },
   {
    "fieldname": "survey_reference",
@@ -59,23 +58,24 @@
    "reqd": 1
   },
   {
+   "default": "SELECT SERVICE PACKAGE",
    "fieldname": "service_package",
-   "fieldtype": "Data",
-   "label": "Service Package"
+   "fieldtype": "Select",
+   "label": "Service Package",
+   "options": "SELECT SERVICE PACKAGE\nANNUAL PAYMENTS\nMONTHLY PAYMENTS\nCALL BASIS\nHALF YEARLY\nSINGLE\nQUARTERLY",
+   "placeholder": "SELECT SERVICE PACKAGE"
   },
   {
    "fieldname": "validity",
    "fieldtype": "Date",
    "in_list_view": 1,
-   "label": "Validity",
-   "reqd": 1
+   "label": "Validity"
   },
   {
    "fieldname": "payment_terms",
    "fieldtype": "Small Text",
    "in_list_view": 1,
-   "label": "Payment Terms",
-   "reqd": 1
+   "label": "Payment Terms"
   },
   {
    "fieldname": "line_items_section",
@@ -86,8 +86,7 @@
    "fieldname": "line_items",
    "fieldtype": "Table",
    "label": "Line Items",
-   "options": "Quotation Item",
-   "reqd": 1
+   "options": "Quotation Item"
   },
   {
    "fieldname": "cost_breakdown_section",
@@ -97,14 +96,12 @@
   {
    "fieldname": "chemical_cost",
    "fieldtype": "Currency",
-   "label": "Chemical Cost",
-   "reqd": 1
+   "label": "Chemical Cost"
   },
   {
    "fieldname": "labour_cost",
    "fieldtype": "Currency",
-   "label": "Labour Cost",
-   "reqd": 1
+   "label": "Labour Cost"
   },
   {
    "fieldname": "subtotal",
@@ -112,30 +109,35 @@
    "label": "Subtotal"
   },
   {
+   "default": "18",
    "fieldname": "gst",
    "fieldtype": "Percent",
    "label": "GST",
-   "reqd": 1
+   "read_only": 1
   },
   {
    "fieldname": "gst_amount",
    "fieldtype": "Currency",
-   "label": "GST Amount"
+   "label": "GST Amount",
+   "read_only": 1
   },
   {
    "fieldname": "discount",
    "fieldtype": "Percent",
-   "label": "Discount"
+   "label": "Discount",
+   "non_negative": 1
   },
   {
    "fieldname": "discount_amount",
    "fieldtype": "Currency",
-   "label": "Discount Amount"
+   "label": "Discount Amount",
+   "read_only": 1
   },
   {
    "fieldname": "grand_total",
    "fieldtype": "Currency",
-   "label": "Grand Total"
+   "label": "Grand Total",
+   "read_only": 1
   },
   {
    "fieldname": "approval_signature",
@@ -172,13 +174,54 @@
    "print_hide": 1,
    "read_only": 1,
    "search_index": 1
+  },
+  {
+   "fieldname": "payment_qr",
+   "fieldtype": "Attach Image",
+   "hidden": 1,
+   "label": "Payment QR"
+  },
+  {
+   "fieldname": "customer_message",
+   "fieldtype": "Text Editor",
+   "label": "Message to Customer"
+  },
+  {
+   "fieldname": "lead_name",
+   "fieldtype": "Data",
+   "label": "Lead Name"
+  },
+  {
+   "fieldname": "lead_email",
+   "fieldtype": "Data",
+   "label": "Lead Email"
+  },
+  {
+   "fieldname": "lead",
+   "fieldtype": "Link",
+   "label": "Lead Reference",
+   "options": "Lead",
+   "reqd": 1
+  },
+  {
+   "fieldname": "lead_contact_number",
+   "fieldtype": "Data",
+   "label": "Lead Contact Number"
+  },
+  {
+   "fieldname": "workflow_state",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Workflow State",
+   "options": "Draft\nManager Approval\nSent\nAccepted\nCancelled",
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-09-06 21:32:10.724674",
+ "modified": "2026-11-29 10:22:48.416977",
  "modified_by": "Administrator",
  "module": "CRM",
  "name": "Quotation",
@@ -202,26 +245,5 @@
  "rows_threshold_for_grid_search": 20,
  "sort_field": "creation",
  "sort_order": "DESC",
- "states": [
-  {
-   "color": "Gray",
-   "title": "Draft"
-  },
-  {
-   "color": "Orange",
-   "title": "Manager Approval"
-  },
-  {
-   "color": "Blue",
-   "title": "Sent"
-  },
-  {
-   "color": "Green",
-   "title": "Accepted"
-  },
-  {
-   "color": "Red",
-   "title": "Cancelled"
-  }
- ]
+ "states": []
 }

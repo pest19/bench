@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_bulk_edit": 1,
- "autoname": "SUR-{customer_name}-.#####",
+ "autoname": "SUR-{lead_name}-.####",
  "creation": "2026-08-29 21:56:18.780184",
  "doctype": "DocType",
  "engine": "InnoDB",
@@ -9,10 +9,14 @@
   "section_break_gjuj",
   "survey_date",
   "lead",
-  "customer_name",
+  "lead_name",
+  "lead_contact_number",
+  "lead_email",
   "property",
-  "surveyor",
+  "service_personnel",
   "location_and_photos_section",
+  "address",
+  "get_location_from_address",
   "gps",
   "property_photos",
   "problem_assessment_section",
@@ -42,23 +46,9 @@
    "reqd": 1
   },
   {
-   "fieldname": "lead",
-   "fieldtype": "Link",
-   "label": "Lead",
-   "options": "Lead",
-   "reqd": 1
-  },
-  {
    "fieldname": "property",
    "fieldtype": "Data",
    "label": "Property",
-   "reqd": 1
-  },
-  {
-   "fieldname": "surveyor",
-   "fieldtype": "Link",
-   "label": "Surveyor",
-   "options": "User",
    "reqd": 1
   },
   {
@@ -84,8 +74,9 @@
   },
   {
    "fieldname": "problem_category",
-   "fieldtype": "Data",
-   "label": "Problem Category"
+   "fieldtype": "Select",
+   "label": "Problem Category",
+   "options": "SELECT PROBLEM CATEGORY\nGENERAL INSECT PROBLEM\nRODENT PROBLEM\nWHITE ANT / TERMITE PROBLEM\nMOSQUITO PROBLEM\nFLIES PROBLEM\nFOGGING REQUIREMENT\nSEWAGE / WASTE WATER PROBLEM"
   },
   {
    "fieldname": "severity",
@@ -139,17 +130,48 @@
    "label": "Suggested Chemical"
   },
   {
-   "fetch_from": "lead.customer_name",
-   "fieldname": "customer_name",
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "label": "Address"
+  },
+  {
+   "fieldname": "get_location_from_address",
+   "fieldtype": "Button",
+   "label": "Get Location from Address"
+  },
+  {
+   "fieldname": "lead",
+   "fieldtype": "Link",
+   "label": "Lead",
+   "options": "Lead",
+   "reqd": 1
+  },
+  {
+   "fieldname": "lead_name",
    "fieldtype": "Data",
-   "label": "Customer Name",
-   "read_only": 1
+   "label": "Lead Name"
+  },
+  {
+   "fieldname": "lead_email",
+   "fieldtype": "Data",
+   "label": "Lead Email"
+  },
+  {
+   "fieldname": "service_personnel",
+   "fieldtype": "Link",
+   "label": "Service Personnel",
+   "options": "Service Personnel"
+  },
+  {
+   "fieldname": "lead_contact_number",
+   "fieldtype": "Data",
+   "label": "Lead Contact Number"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-09-04 20:57:27.804469",
+ "modified": "2026-11-17 00:51:18.081563",
  "modified_by": "Administrator",
  "module": "CRM",
  "name": "Survey",

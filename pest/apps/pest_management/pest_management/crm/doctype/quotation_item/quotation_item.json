@@ -11,7 +11,8 @@
   "service",
   "description",
   "quantity",
-  "amount"
+  "amount",
+  "rate"
  ],
  "fields": [
   {
@@ -21,10 +22,10 @@
   },
   {
    "fieldname": "service",
-   "fieldtype": "Data",
+   "fieldtype": "Select",
    "in_list_view": 1,
    "label": "Service",
-   "reqd": 1
+   "options": "SELECT PROBLEM CATEGORY\nGENERAL INSECT PROBLEM\nRODENT PROBLEM\nWHITE ANT / TERMITE PROBLEM\nMOSQUITO PROBLEM\nFLIES PROBLEM\nFOGGING REQUIREMENT\nSEWAGE / WASTE WATER PROBLEM"
   },
   {
    "fieldname": "description",
@@ -40,15 +41,19 @@
    "fieldname": "amount",
    "fieldtype": "Currency",
    "in_list_view": 1,
-   "label": "Amount",
-   "reqd": 1
+   "label": "Amount"
+  },
+  {
+   "fieldname": "rate",
+   "fieldtype": "Currency",
+   "label": "Rate"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2026-09-04 20:06:25.401094",
+ "modified": "2026-11-02 19:45:35.973296",
  "modified_by": "Administrator",
  "module": "CRM",
  "name": "Quotation Item",
