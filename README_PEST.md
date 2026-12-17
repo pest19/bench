@@ -319,8 +319,9 @@ Clear site cache                    `bench --site pest.localhost clear-cache`
 Open Frappe console                 `bench --site pest.localhost console`
 Check Bench status                  `bench doctor`
 Create a site backup                `bench --site pest.localhost backup --with-files`
-8. Share your sample data with your mentor (backup and restore)
-A normal GitHub clone contains the application code, not the records stored in your local MariaDB database. If your mentor wants to see the same sample customers, quotations, work orders, survey records, and uploaded attachments, share a Frappe site backup as well as the GitHub code.
+
+8. Sharing sample and test data (backup and restore)
+
 8.1 Create a backup on the developer computer
 Run this from your existing Bench directory, using the exact site name of the site that contains your sample data:
 ``` bash
@@ -337,17 +338,19 @@ Share the three files that have the same backup timestamp:
 `\*-files.tar` -- public uploaded files.
 `\*-private-files.tar` -- private uploaded files.
 The exact filenames include a timestamp and site identifier. Keep the three matching files together.
-8.2 What your mentor must do before restoring
+
+8.2 To do before restoring backup
 Set up a compatible Frappe Bench environment using Sections 3 or 4 and 5.
 Make sure the custom app code is present in the Bench `apps/pest\_management` folder (Section 5.3). The app code is not included in the database backup.
-Copy the three backup files to the mentor's computer, for example into `\~/frappe-project/backups/`.
-Create the destination site using the mentor's own MariaDB credentials:
+Copy the three backup files to the computer, for example into `\~/frappe-project/backups/`.
+Create the destination site using own MariaDB credentials:
 ``` bash
    cd \~/frappe-project/frappe-bench
    bench new-site pest.localhost
    ```
-Enter the mentor's local MariaDB root password and choose a temporary Administrator password when prompted. The restore below replaces the site's database with the backup and sets the Administrator password specified in the restore command.
-8.3 Restore the backup on the mentor computer
+Enter local MariaDB root password and choose a temporary Administrator password when prompted. The restore below replaces the site's database with the backup and sets the Administrator password specified in the restore command.
+
+8.3 Restore the backup on the computer
 Run the command below, replacing the filenames with the actual matching backup filenames:
 ``` bash
 bench --site pest.localhost restore /path/to/database.sql.gz \\
@@ -355,7 +358,7 @@ bench --site pest.localhost restore /path/to/database.sql.gz \\
   --with-private-files /path/to/private-files.tar \\
   --admin-password 'Choose-A-New-Strong-Password'
 ```
-Bench may ask for the mentor's local MariaDB root credentials. They should enter their own credentials, not yours. The `--admin-password` value sets the Administrator password for the restored site; choose a new password and share it securely with the mentor.
+Bench may ask for local MariaDB root credentials. Enter the credentials. The `--admin-password` value sets the Administrator password for the restored site; choose a new password and share it securely with the mentor.
 After the restore completes, run:
 ``` bash
 bench --site pest.localhost migrate
@@ -366,13 +369,15 @@ bench start
 Open `http://pest.localhost:8000` and log in with:
 Username: `Administrator`
 Password: The new password supplied with `--admin-password`.
+
 8.4 Important notes
-The mentor does not need your MariaDB root password or your original Administrator password.
+
 The backup contains the database and uploaded files, but not the custom app's source code. The app code must already be present in the mentor's Bench before restoring.
-Restoring replaces the destination site's database and files with the backup contents. Use a new/empty destination site and do not restore over a site containing data the mentor needs to keep.
-Share backups privately. Do not commit database backups, customer information, private files, credentials, API keys, or other confidential data to a public GitHub repository. Obtain the client's permission or anonymize the records before sharing.
-If the mentor only needs to test the app with an empty database, they can skip this entire section and follow the fresh installation steps in Section 5.
-See the official Frappe restore documentation for supported restore options.
+
+Restoring replaces the destination site's database and files with the backup contents. Use a new/empty destination site and do not restore over a site containing data that needs to keep.
+
+
+
 9. Troubleshooting
 MariaDB is not running
 Ubuntu:
